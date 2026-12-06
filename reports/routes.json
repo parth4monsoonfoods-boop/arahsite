@@ -1,0 +1,362 @@
+[
+  {
+    "path": "/",
+    "title": "arah.one · Aligned for Growth",
+    "description": "We help businesses plan, build and grow with websites, software, marketing and AI aimed at your business targets.",
+    "noindex": false
+  },
+  {
+    "path": "/services",
+    "title": "Services | arah.one",
+    "description": "Explore eight services across Build, Grow and Automate, all aimed at your business targets.",
+    "noindex": false
+  },
+  {
+    "path": "/work",
+    "title": "Our Work | arah.one",
+    "description": "Explore the projects and practical work behind arah.one.",
+    "noindex": true
+  },
+  {
+    "path": "/process",
+    "title": "Process | arah.one",
+    "description": "Plan, build, launch, grow and optimise. How arah.one turns business targets into an agreed plan and steady progress.",
+    "noindex": false
+  },
+  {
+    "path": "/about",
+    "title": "About | arah.one",
+    "description": "arah.one is a business growth studio in Malaysia. Arah means direction in Malay. We align websites, marketing and automation with your targets.",
+    "noindex": false
+  },
+  {
+    "path": "/contact",
+    "title": "Contact | arah.one",
+    "description": "Book a free discovery call with arah.one. Send your project brief, ask a question or sign up for our monthly email.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development",
+    "title": "Websites & Online Stores | arah.one",
+    "description": "Websites and shops that are easy to use and easy to update.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development",
+    "title": "Mobile Apps | arah.one",
+    "description": "Useful mobile apps for your customers and team.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development",
+    "title": "Tools for Your Business | arah.one",
+    "description": "Simple tools that make your team’s work easier.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo",
+    "title": "Get Found on Google | arah.one",
+    "description": "Help people find your business when they search online.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand",
+    "title": "Brand & Content | arah.one",
+    "description": "Make your business easier to recognise and remember.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing",
+    "title": "Social Media | arah.one",
+    "description": "Show up consistently where your customers spend time.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation",
+    "title": "Find More Customers | arah.one",
+    "description": "Find and follow up with potential customers.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-business-automation",
+    "title": "Save Time with Smarter Tools | arah.one",
+    "description": "Save time on tasks your team repeats every day.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/design",
+    "title": "Website Design | arah.one",
+    "description": "Interfaces that communicate clearly and look the part. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/development",
+    "title": "Website Build & Launch | arah.one",
+    "description": "Clean, fast builds that go live without drama. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/ecommerce",
+    "title": "E-commerce | arah.one",
+    "description": "Online stores built around the buying journey. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/cms",
+    "title": "Easy Website Updates | arah.one",
+    "description": "Update your site yourself, without breaking it. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/migration",
+    "title": "Move Your Website | arah.one",
+    "description": "Move platforms without losing your rankings or content. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/website-development/maintenance",
+    "title": "Website Care | arah.one",
+    "description": "Keep your site secure, current and quick. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/discovery",
+    "title": "Plan Your App | arah.one",
+    "description": "Define the right app before building anything. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/ux-design",
+    "title": "App Design | arah.one",
+    "description": "Flows that feel obvious from the first open. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/cross-platform",
+    "title": "Apps for iPhone & Android | arah.one",
+    "description": "One codebase, iOS and Android. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/mvp",
+    "title": "First Version of Your App | arah.one",
+    "description": "Launch the core, learn fast, then expand. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/api-integration",
+    "title": "Connect Your App | arah.one",
+    "description": "Connect your app to the tools you already run. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/mobile-app-development/app-care",
+    "title": "App Care | arah.one",
+    "description": "Stay compatible as platforms evolve. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development/requirements",
+    "title": "Plan Your Business Tool | arah.one",
+    "description": "Turn \"we need a system\" into a buildable plan. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development/dashboards",
+    "title": "Business Reports | arah.one",
+    "description": "One place to see how the business is doing. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development/portals",
+    "title": "Customer & Partner Spaces | arah.one",
+    "description": "Self-service that reduces support load. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development/integrations",
+    "title": "Connect Your Existing Tools | arah.one",
+    "description": "Make old systems talk to new ones. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/custom-software-development/software-care",
+    "title": "Ongoing Improvements | arah.one",
+    "description": "A team that keeps improving what it shipped. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/technical-seo",
+    "title": "Make Your Website Easier to Find | arah.one",
+    "description": "A site that search engines can crawl, read and rank. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/on-page-seo",
+    "title": "Improve Your Website Pages | arah.one",
+    "description": "Pages that match what searchers actually want. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/local-seo",
+    "title": "Reach Nearby Customers | arah.one",
+    "description": "Own the map in the areas you serve. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/content-seo",
+    "title": "Helpful Search Content | arah.one",
+    "description": "Content that earns traffic and answers questions. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/link-building",
+    "title": "Build Online Trust | arah.one",
+    "description": "Earn mentions that search engines respect. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/seo/seo-audit",
+    "title": "Website Search Review | arah.one",
+    "description": "Know exactly what to fix and in what order. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/brand-strategy",
+    "title": "Your Brand Message | arah.one",
+    "description": "Decide what you stand for before saying it. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/visual-identity",
+    "title": "Your Brand Look | arah.one",
+    "description": "Look like the business you actually are. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/blog-content",
+    "title": "Articles & Blog Posts | arah.one",
+    "description": "Publish consistently without draining your team. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/case-studies",
+    "title": "Customer Stories | arah.one",
+    "description": "Show results instead of claiming them. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/social-content",
+    "title": "Social Content | arah.one",
+    "description": "Show up on the channels your audience uses. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/content-and-brand/email-newsletter",
+    "title": "Customer Newsletters | arah.one",
+    "description": "A reason to stay in touch with every lead. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/strategy",
+    "title": "Social Media Plan | arah.one",
+    "description": "Pick channels deliberately, ignore the rest. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/organic",
+    "title": "Social Media Management | arah.one",
+    "description": "A feed worth following, run for you. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/paid-social",
+    "title": "Social Media Ads | arah.one",
+    "description": "Campaigns aimed at outcomes, not impressions. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/creative",
+    "title": "Ad Photos, Videos & Copy | arah.one",
+    "description": "Assets that stop the scroll for the right reasons. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/influencer",
+    "title": "Creator Partnerships | arah.one",
+    "description": "Borrow trust from people your audience already follows. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/social-media-marketing/reporting",
+    "title": "Social Media Results | arah.one",
+    "description": "Know what social actually contributes. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/lead-data",
+    "title": "Find the Right Customers | arah.one",
+    "description": "Build a list of people who actually match. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/outbound",
+    "title": "Reach Potential Customers | arah.one",
+    "description": "Personalised outreach at a scale that still feels human. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/qualification",
+    "title": "Sort New Enquiries | arah.one",
+    "description": "Score and route leads automatically. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/chat",
+    "title": "Website Chat | arah.one",
+    "description": "Turn site visitors into conversations. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/crm-automation",
+    "title": "Keep Customer Details Organised | arah.one",
+    "description": "A pipeline that updates itself. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-lead-generation/nurture",
+    "title": "Stay in Touch with Leads | arah.one",
+    "description": "Stay present until prospects are ready. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-business-automation/workflow-automation",
+    "title": "Save Time on Repetitive Tasks | arah.one",
+    "description": "Connect your tools and remove manual hand-offs. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-business-automation/ai-assistants",
+    "title": "Helpful AI Assistants | arah.one",
+    "description": "Answer customers and staff instantly, from your own information. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/services/ai-business-automation/whatsapp-crm-automation",
+    "title": "Manage WhatsApp Enquiries | arah.one",
+    "description": "Capture, follow up and track every enquiry. Explore the scope, process and deliverables with arah.one in Malaysia.",
+    "noindex": false
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy | arah.one",
+    "description": "Privacy policy for arah.one. Placeholder document awaiting final review before launch.",
+    "noindex": true
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of Service | arah.one",
+    "description": "Terms of service for arah.one. Placeholder document awaiting final review before launch.",
+    "noindex": true
+  }
+]

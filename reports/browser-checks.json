@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03",
+  "routesIncluding404": 60,
+  "widths": [375, 768, 1280],
+  "themes": ["dark", "light"],
+  "layoutChecks": 360,
+  "layoutFailures": 0,
+  "checks": ["No horizontal page overflow", "Exactly one h1", "Prerendered path matches the requested URL", "Client app ready"],
+  "representativeKeyboardChecks": ["Skip link and visible focus", "Desktop Services menu Enter and Escape", "Mobile menu and Services accordion", "FAQ disclosure Enter"],
+  "limits": ["Not every interactive control was traversed on all 360 combinations", "Reduced-motion implementation inspected; subservice Lighthouse run used Chrome force-prefers-reduced-motion; no complete reduced-motion visual matrix"]
+}

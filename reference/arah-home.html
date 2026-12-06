@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arah.one · Aligned for Growth</title>
+<meta name="description" content="We help businesses plan, build and grow, with websites, software, marketing and AI aimed at your business targets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script>
+  // Theme before first paint: saved choice, else dark. Palette: ?palette=red for the red option.
+  (function () {
+    var d = document.documentElement;
+    try { if (localStorage.getItem('arah-theme') === 'light') d.classList.add('light'); } catch (e) {}
+    try { if (new URLSearchParams(location.search).get('palette') === 'red') d.setAttribute('data-palette', 'red'); } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #05070D; --surface: #0B0F1A; --fg: #EEF1F8; --muted: #9AA3B8;
+    --line: rgba(255,255,255,0.12); --line2: rgba(255,255,255,0.08); --glass: rgba(5,7,13,0.55);
+    --dial: rgba(238,241,248,0.16); --tick: rgba(238,241,248,0.38); --center: #EEF1F8;
+    --accent: #2F5BFF; --accent-text: #7F9CFF; --accent-rgb: 127,156,255; --soft-a: 0.14;
+    --soft: rgba(var(--accent-rgb), var(--soft-a)); --route: rgba(var(--accent-rgb), 0.5);
+    color-scheme: dark;
+  }
+  html.light {
+    --bg: #FFFFFF; --surface: #F5F6F8; --fg: #0B0D12; --muted: #596070;
+    --line: rgba(11,13,18,0.14); --line2: rgba(11,13,18,0.09); --glass: rgba(255,255,255,0.75);
+    --dial: rgba(11,13,18,0.16); --tick: rgba(11,13,18,0.4); --center: #0B0D12;
+    --accent: #1D3FD6; --accent-text: #1D3FD6; --accent-rgb: 29,63,214; --soft-a: 0.08;
+    color-scheme: light;
+  }
+  html[data-palette="red"] { --accent: #E0243B; --accent-text: #FF6B7A; --accent-rgb: 255,107,122; }
+  html.light[data-palette="red"] { --accent: #C8102E; --accent-text: #C8102E; --accent-rgb: 200,16,46; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .at { color: var(--accent-text); }
+  .fill-at { fill: var(--accent-text); }
+  .stroke-at { stroke: var(--accent-text); }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line2); }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500; }
+  .nav-links a.dim { color: var(--muted); }
+  .nav-links a:hover { color: var(--fg); }
+  .toggle { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .toggle .moon { display: none; }
+  html.light .toggle .sun { display: none; }
+  html.light .toggle .moon { display: block; }
+
+  /* Wordmark: stepped italic, compass needle as the period */
+  .wordmark { display: inline-flex; align-items: flex-end; font-style: italic; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-size: 26px; padding: 6px 0; }
+  .wordmark span { display: inline-block; }
+  .wordmark .s1 { transform: translateY(-0.03em); } .wordmark .s2 { transform: translateY(-0.06em); }
+  .wordmark .s3 { transform: translateY(-0.09em); } .wordmark .needle { width: 0.32em; height: 0.32em; flex: none; margin: 0 0.04em 0 0.02em; transform: translateY(-0.12em); }
+  .wordmark .s5 { transform: translateY(-0.15em); } .wordmark .s6 { transform: translateY(-0.18em); }
+  .wordmark .s7 { transform: translateY(-0.21em); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 700; font-size: 16px; padding: 16px 28px; transition: transform 0.2s ease, background 0.2s ease; }
+  .btn-primary { background: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-secondary { border: 1px solid var(--line); color: var(--fg); font-weight: 600; padding: 15px 27px; }
+  .btn-secondary:hover { border-color: var(--accent-text); }
+  .btn-sm { font-size: 14px; padding: 11px 20px; }
+
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding-top: 80px; padding-bottom: 64px; }
+  .hero-copy { flex: 1 1 500px; min-width: 0; max-width: 600px; display: flex; flex-direction: column; gap: 24px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.16em; color: var(--accent-text); }
+  h1 { margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+  .intro { margin: 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-map { flex: 0 1 500px; min-width: 0; margin-left: auto; width: 100%; }
+  .hero-map svg { width: 100%; height: auto; touch-action: pan-y; }
+
+  /* Compass arrows: never move; a glow travels along the shaft on hover or focus */
+  .arrow { cursor: pointer; outline: none; }
+  .arrow .shaft, .arrow .head { transition: opacity 0.3s ease; }
+  .arrow .glow { stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.65s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .arrow .glow-head { opacity: 0; transition: opacity 0.3s ease 0s; }
+  .arrow .label { transition: fill 0.3s ease; }
+  .label-fg { fill: var(--fg); }
+  .label-muted { fill: var(--muted); }
+  .arrow:hover .glow, .arrow:focus-visible .glow { stroke-dashoffset: 0; }
+  .arrow:hover .glow-head, .arrow:focus-visible .glow-head { opacity: 0.9; transition-delay: 0.45s; }
+  .arrow:hover .shaft, .arrow:hover .head, .arrow:focus-visible .shaft, .arrow:focus-visible .head { opacity: 1 !important; }
+  .arrow:hover .label, .arrow:focus-visible .label { fill: var(--accent-text); }
+
+  /* Promises */
+  .band { background: var(--surface); border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); }
+  .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; padding-top: 36px; padding-bottom: 36px; }
+  .promise { display: flex; gap: 14px; }
+  .chip { width: 40px; height: 40px; flex: none; border-radius: 14px 4px 14px 4px; background: var(--soft); color: var(--accent-text); display: grid; place-items: center; }
+  .promise strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  .promise span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  /* Sections */
+  .section { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px; }
+  .section-head { display: flex; flex-direction: column; gap: 16px; max-width: 680px; }
+  .waypoint { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--accent-text); }
+  .waypoint::before { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent-text); box-sizing: border-box; }
+  h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+  .lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  /* Pillar cards */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .pillar { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 44px 12px 44px 12px; padding: 30px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.25s ease; }
+  .pillar:hover { border-color: var(--accent-text); }
+  .pillar .patch { position: absolute; right: -90px; top: -90px; width: 260px; height: 260px; pointer-events: none; }
+  .pillar > *:not(.patch) { position: relative; }
+  .pillar-top { display: flex; justify-content: space-between; align-items: center; }
+  .pillar-top .mono { font-size: 12px; letter-spacing: 0.14em; color: var(--accent-text); }
+  h3 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .service-list { display: flex; flex-direction: column; border-top: 1px solid var(--line2); }
+  .service-list a { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line2); font-size: 15px; font-weight: 500; }
+  .service-list a span { color: var(--accent-text); transition: transform 0.2s ease; }
+  .service-list a:hover span { transform: translateX(4px); }
+
+  /* Why */
+  .why { position: relative; overflow: hidden; }
+  .why .bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .why-inner { position: relative; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-top: 96px; padding-bottom: 96px; }
+  .why-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .why-rows { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); font-size: 16px; font-weight: 600; }
+  .row .mono { font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+  .row.target { border-color: var(--accent-text); background: var(--soft); font-weight: 700; }
+  .row.target .mono { color: var(--accent-text); display: flex; align-items: center; gap: 8px; }
+
+  /* Process trail */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 0; }
+  .step { display: flex; flex-direction: column; gap: 14px; padding-right: 20px; }
+  .step-line { display: flex; align-items: center; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 2px solid var(--accent-text); }
+  .step:first-child .dot { background: var(--accent-text); }
+  .trail { flex: 1; height: 14px; }
+  .trail path { stroke: var(--route); }
+  .step:last-child .trail { visibility: hidden; }
+  .step .n { font-size: 12px; letter-spacing: 0.14em; color: var(--accent-text); }
+  .step strong { font-size: 20px; font-weight: 700; }
+  .step p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+  /* Call to action */
+  .cta-wrap { padding-bottom: 96px; }
+  .cta { position: relative; overflow: hidden; background: var(--accent); color: #FFFFFF; border-radius: 56px 16px 56px 16px; padding: clamp(32px, 5vw, 56px); }
+  .cta .bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cta-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  .cta-copy { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; min-width: 0; }
+  .cta-copy .mono { font-size: 12px; letter-spacing: 0.14em; font-weight: 600; }
+  .cta-copy strong { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+  .btn-light { background: #FFFFFF; color: #0B0D12; padding: 17px 30px; }
+  .btn-light:hover { transform: translateY(-1px); }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line2); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 36px; padding-bottom: 36px; font-size: 14px; color: var(--muted); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 24px; }
+  .foot a:hover { color: var(--fg); }
+
+  @media (max-width: 640px) {
+    .hero { padding-top: 48px; }
+    .section, .why-inner { padding-top: 64px; padding-bottom: 64px; }
+    .cta-wrap { padding-bottom: 64px; }
+    .nav-links { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, .arrow .glow, .arrow .glow-head { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="needle" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M12 0 17.5 12H6.5Z" class="fill-at"></path><path d="M6.5 12H17.5L12 24Z" class="fill-at" opacity="0.4"></path></g></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#" class="wordmark" aria-label="arah.one home">
+      <span aria-hidden="true">a</span><span class="s1" aria-hidden="true">r</span><span class="s2" aria-hidden="true">a</span><span class="s3" aria-hidden="true">h</span><svg class="needle" aria-hidden="true"><use href="#needle"></use></svg><span class="s5" aria-hidden="true">o</span><span class="s6" aria-hidden="true">n</span><span class="s7" aria-hidden="true">e</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process" class="dim">Process</a>
+      <a href="#" class="dim">About</a>
+      <button type="button" class="toggle" id="themeToggle" aria-label="Switch to light theme">
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary btn-sm">Start a project →</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <span class="eyebrow mono"><svg width="14" height="14" aria-hidden="true"><use href="#needle"></use></svg>Arah · Aligned for Growth</span>
+      <h1>We help businesses plan, build and grow.</h1>
+      <p class="intro">Websites, software, marketing and AI, all aimed at your business targets. Growth that takes root, not growth that fades.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">Book a free discovery call →</a>
+        <a href="#process" class="btn btn-secondary">See how we work</a>
+      </div>
+    </div>
+    <div class="hero-map">
+      <svg id="heroMap" viewBox="0 0 520 480" role="group" aria-label="A compass on a topographic map. Build points north, Grow north-east, Automate east.">
+        <defs><filter id="arahGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter></defs>
+        <path id="heroOuter" fill="none" class="stroke-at" stroke-width="1.2" opacity="0.14"></path>
+        <path id="heroInner" fill="none" class="stroke-at" stroke-width="1.3" opacity="0.26"></path>
+        <circle cx="230" cy="240" r="200" fill="none" style="stroke: var(--dial)" stroke-width="1.5"></circle>
+        <path id="ticks" style="stroke: var(--tick)" stroke-width="1.5" stroke-linecap="round"></path>
+
+        <g class="arrow" tabindex="0" role="img" aria-label="Build: website, app and software development">
+          <g transform="rotate(0 230 240)">
+            <path class="glow stroke-at" d="M230 240V58" fill="none" stroke-width="10" stroke-linecap="round" filter="url(#arahGlow)" pathLength="100"></path>
+            <path class="glow-head fill-at" d="M230 46 240 70 230 64 220 70Z" filter="url(#arahGlow)"></path>
+            <path class="shaft stroke-at" d="M230 240V64" stroke-width="2"></path>
+            <path class="head fill-at" d="M230 46 240 70 230 64 220 70Z"></path>
+            <path d="M230 236V40" stroke="transparent" stroke-width="34" pointer-events="stroke"></path>
+          </g>
+          <text class="label fill-at" x="230" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">BUILD · 000°</text>
+        </g>
+        <g class="arrow" tabindex="0" role="img" aria-label="Grow: SEO, content and brand, social media">
+          <g transform="rotate(45 230 240)">
+            <path class="glow stroke-at" d="M230 240V86" fill="none" stroke-width="10" stroke-linecap="round" filter="url(#arahGlow)" pathLength="100"></path>
+            <path class="glow-head fill-at" d="M230 74 240 98 230 92 220 98Z" filter="url(#arahGlow)"></path>
+            <path class="shaft stroke-at" d="M230 240V92" stroke-width="2" opacity="0.75"></path>
+            <path class="head fill-at" d="M230 74 240 98 230 92 220 98Z" opacity="0.75"></path>
+            <path d="M230 236V68" stroke="transparent" stroke-width="34" pointer-events="stroke"></path>
+          </g>
+          <text class="label label-fg" x="366" y="88" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2" >GROW · 045°</text>
+        </g>
+        <g class="arrow" tabindex="0" role="img" aria-label="Automate: AI lead generation and business automation">
+          <g transform="rotate(90 230 240)">
+            <path class="glow stroke-at" d="M230 240V112" fill="none" stroke-width="10" stroke-linecap="round" filter="url(#arahGlow)" pathLength="100"></path>
+            <path class="glow-head fill-at" d="M230 100 240 124 230 118 220 124Z" filter="url(#arahGlow)"></path>
+            <path class="shaft stroke-at" d="M230 240V118" stroke-width="2" opacity="0.55"></path>
+            <path class="head fill-at" d="M230 100 240 124 230 118 220 124Z" opacity="0.55"></path>
+            <path d="M230 236V94" stroke="transparent" stroke-width="34" pointer-events="stroke"></path>
+          </g>
+          <text class="label label-muted" x="372" y="226" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">AUTOMATE</text>
+          <text class="label label-muted" x="372" y="246" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="2">090°</text>
+        </g>
+        <circle cx="230" cy="240" r="6" style="fill: var(--center)"></circle>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Our promises">
+    <div class="wrap promises">
+      <div class="promise">
+        <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+        <div><strong>Free discovery call</strong><span>A no-obligation conversation about where your business is headed.</span></div>
+      </div>
+      <div class="promise">
+        <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"></path></svg></span>
+        <div><strong>You own what we build</strong><span>Code, designs, content and accounts are yours. Always.</span></div>
+      </div>
+      <div class="promise">
+        <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M12 14v3l2 1"></path></svg></span>
+        <div><strong>Regular progress updates</strong><span>Fixed rhythm, plain language, no chasing us for status.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="services">
+    <div class="section-head">
+      <span class="waypoint mono">01 · Services</span>
+      <h2>Choose your direction</h2>
+      <p class="lead">Three ways we take businesses forward. Most clients use more than one, because a website without traffic, or traffic without a lead system, solves only half the problem.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <svg class="patch" viewBox="0 0 300 300" aria-hidden="true"><path class="card-contours stroke-at" data-seed="0.3,1.1,2.0" fill="none" stroke-width="1.2" opacity="0.16"></path></svg>
+        <div class="pillar-top"><span class="mono">N 000° · Build</span><svg width="40" height="40" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" style="fill: var(--surface); stroke: var(--dial)" stroke-width="2.5"></circle><g transform="rotate(0 38 38)"><path d="M38 12 48 44 38 37 28 44Z" class="fill-at"></path></g></svg></div>
+        <h3>The foundation your growth stands on</h3>
+        <div class="service-list"><a href="#">Website Development <span>→</span></a><a href="#">Mobile App Development <span>→</span></a><a href="#">Custom Software Development <span>→</span></a></div>
+      </article>
+      <article class="pillar">
+        <svg class="patch" viewBox="0 0 300 300" aria-hidden="true"><path class="card-contours stroke-at" data-seed="2.4,0.2,3.3" fill="none" stroke-width="1.2" opacity="0.16"></path></svg>
+        <div class="pillar-top"><span class="mono">NE 045° · Grow</span><svg width="40" height="40" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" style="fill: var(--surface); stroke: var(--dial)" stroke-width="2.5"></circle><g transform="rotate(45 38 38)"><path d="M38 12 48 44 38 37 28 44Z" class="fill-at"></path></g></svg></div>
+        <h3>Get found, chosen and remembered</h3>
+        <div class="service-list"><a href="#">SEO <span>→</span></a><a href="#">Content Creation &amp; Brand Building <span>→</span></a><a href="#">Social Media Marketing <span>→</span></a></div>
+      </article>
+      <article class="pillar">
+        <svg class="patch" viewBox="0 0 300 300" aria-hidden="true"><path class="card-contours stroke-at" data-seed="4.1,2.9,0.6" fill="none" stroke-width="1.2" opacity="0.16"></path></svg>
+        <div class="pillar-top"><span class="mono">E 090° · Automate</span><svg width="40" height="40" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" style="fill: var(--surface); stroke: var(--dial)" stroke-width="2.5"></circle><g transform="rotate(90 38 38)"><path d="M38 12 48 44 38 37 28 44Z" class="fill-at"></path></g></svg></div>
+        <h3>Let systems do the repetitive work</h3>
+        <div class="service-list"><a href="#">AI-based Lead Generation <span>→</span></a><a href="#">AI &amp; Business Automation <span>→</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band why" aria-labelledby="why-title">
+    <svg class="bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="whyContours" fill="none" class="stroke-at" stroke-width="1.2" opacity="0.09"></path></svg>
+    <div class="wrap why-inner">
+      <div class="why-copy">
+        <span class="waypoint mono">02 · Why direction</span>
+        <h2 id="why-title">Half a solution goes nowhere.</h2>
+        <p class="lead">Most businesses buy services one at a time from different suppliers. Each piece works on its own and none of it points the same way. We start from your target and aim every piece of work at it, so growth compounds instead of scattering.</p>
+      </div>
+      <div class="why-rows">
+        <div class="row"><span>A website without traffic</span><span class="mono">Half solved</span></div>
+        <div class="row"><span>Traffic without a lead system</span><span class="mono">Half solved</span></div>
+        <div class="row target"><span>Build, grow and automate, aimed at one target</span><span class="mono"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2" fill="currentColor"></circle></svg>Target</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="process">
+    <div class="section-head">
+      <span class="waypoint mono">03 · Process</span>
+      <h2>Five steps, no detours</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-line"><span class="dot"></span><svg class="trail" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C14 2 30 2 46 7S80 12 100 7" fill="none" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></div><span class="n mono">01</span><strong>Plan</strong><p>We learn your business, define targets and agree what success looks like.</p></div>
+      <div class="step"><div class="step-line"><span class="dot"></span><svg class="trail" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C14 2 30 2 46 7S80 12 100 7" fill="none" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></div><span class="n mono">02</span><strong>Build</strong><p>We create the site, app, content or system, with regular previews.</p></div>
+      <div class="step"><div class="step-line"><span class="dot"></span><svg class="trail" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C14 2 30 2 46 7S80 12 100 7" fill="none" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></div><span class="n mono">03</span><strong>Launch</strong><p>We go live carefully: tested, tracked and announced.</p></div>
+      <div class="step"><div class="step-line"><span class="dot"></span><svg class="trail" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C14 2 30 2 46 7S80 12 100 7" fill="none" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></div><span class="n mono">04</span><strong>Grow</strong><p>Content, search and community start working, and we watch the data.</p></div>
+      <div class="step"><div class="step-line"><span class="dot"></span><svg class="trail" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7C14 2 30 2 46 7S80 12 100 7" fill="none" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></div><span class="n mono">05</span><strong>Optimise</strong><p>We double down on what takes root and report in plain language.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap cta-wrap" id="contact">
+    <div class="cta" id="cta">
+      <svg class="bg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="ctaContours" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.18"></path></svg>
+      <div class="cta-inner">
+        <div class="cta-copy">
+          <span class="mono">Next waypoint</span>
+          <strong>Tell us where you want the business to grow.</strong>
+        </div>
+        <a href="#" class="btn btn-light">Book a free discovery call →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© 2026 arah.one · Aligned for Growth</span>
+    <nav aria-label="Footer"><a href="mailto:hello@arah.one">hello@arah.one</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Light / dark toggle, remembered on this device.
+  var toggle = document.getElementById('themeToggle');
+  function syncToggle() {
+    toggle.setAttribute('aria-label', root.classList.contains('light') ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  toggle.addEventListener('click', function () {
+    root.classList.toggle('light');
+    try { localStorage.setItem('arah-theme', root.classList.contains('light') ? 'light' : 'dark'); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
+
+  // Dial ticks.
+  var t = '';
+  for (var i = 0; i < 24; i++) {
+    var ang = (i * 15) * Math.PI / 180, r1 = 200, r2 = i % 6 === 0 ? 184 : 192;
+    t += 'M' + (230 + r1 * Math.sin(ang)).toFixed(1) + ' ' + (240 - r1 * Math.cos(ang)).toFixed(1)
+      + 'L' + (230 + r2 * Math.sin(ang)).toFixed(1) + ' ' + (240 - r2 * Math.cos(ang)).toFixed(1);
+  }
+  document.getElementById('ticks').setAttribute('d', t);
+
+  // Topographic contour lines: closed, gently irregular loops; they drift over time
+  // and part around the pointer like water around a stone.
+  function loop(cx, cy, r, p1, p2, p3, p, n) {
+    var d = '';
+    for (var i = 0; i <= n; i++) {
+      var a = (i / n) * Math.PI * 2;
+      var rr = r * (1 + 0.09 * Math.sin(3 * a + p1) + 0.05 * Math.sin(5 * a + p2) + 0.025 * Math.sin(7 * a + p3));
+      var x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+      if (p && p.s > 0.01) {
+        var dx = x - p.x, dy = y - p.y, d2 = dx * dx + dy * dy, dist = Math.sqrt(d2) || 1;
+        var g = Math.exp(-d2 / p.sig2) * p.amp * p.s;
+        x += (dx / dist) * g; y += (dy / dist) * g;
+      }
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function contours(cx, cy, r0, step, from, to, p1, p2, p3, time, p, n, speed) {
+    var s = time * (speed || 1), d = '';
+    for (var k = from; k < to; k++) {
+      var breathe = 1 + 0.012 * Math.sin(s * 0.7 + k * 0.9);
+      d += loop(cx + k * 3, cy - k * 2, (r0 + k * step) * breathe,
+        p1 + k * 0.35 + s * 0.22, p2 - k * 0.28 - s * 0.16, p3 + k * 0.17 + s * 0.1, p, n || 96);
+    }
+    return d;
+  }
+
+  var heroInner = document.getElementById('heroInner');
+  var heroOuter = document.getElementById('heroOuter');
+  var whyPath = document.getElementById('whyContours');
+  var ctaPath = document.getElementById('ctaContours');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card-contours')).map(function (el) {
+    return { el: el, seed: el.getAttribute('data-seed').split(',').map(Number) };
+  });
+
+  var hero = { x: 260, y: 250, tx: 260, ty: 250, s: 0, ts: 0, amp: 26, sig2: 2 * 72 * 72 };
+  var cta = { x: 900, y: 160, tx: 900, ty: 160, s: 0, ts: 0, amp: 36, sig2: 2 * 95 * 95 };
+
+  var visible = { hero: true, why: true, cards: true, cta: true };
+  function draw(time) {
+    if (visible.hero) {
+      heroInner.setAttribute('d', contours(250, 252, 34, 27, 0, 4, 0.6, 1.9, 2.7, time, hero, 96));
+      heroOuter.setAttribute('d', contours(250, 252, 34, 27, 4, 11, 0.6, 1.9, 2.7, time, hero, 96));
+    }
+    if (visible.why) {
+      whyPath.setAttribute('d', contours(90, 560, 40, 34, 0, 14, 2.1, 0.4, 1.3, time, null, 64, 0.6)
+        + contours(1180, 40, 30, 30, 0, 8, 4.0, 2.2, 0.9, time, null, 64, 0.6));
+    }
+    if (visible.cards) {
+      cards.forEach(function (c) {
+        c.el.setAttribute('d', contours(150, 150, 22, 18, 0, 7, c.seed[0], c.seed[1], c.seed[2], time, null, 56, 0.5));
+      });
+    }
+    if (visible.cta) ctaPath.setAttribute('d', contours(1080, 70, 26, 30, 0, 13, 1.4, 3.1, 0.2, time, cta, 90));
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  draw(0);
+  if (reduce) return; // still map, no drift, no parting
+
+  // Pointer parting: map the cursor into each SVG's view box.
+  function toBox(e, el, w, h, slice) {
+    var r = el.getBoundingClientRect();
+    if (!slice) return { x: (e.clientX - r.left) / r.width * w, y: (e.clientY - r.top) / r.height * h };
+    var sc = Math.max(r.width / w, r.height / h), ox = (r.width - w * sc) / 2, oy = (r.height - h * sc) / 2;
+    return { x: (e.clientX - r.left - ox) / sc, y: (e.clientY - r.top - oy) / sc };
+  }
+  var heroSvg = document.getElementById('heroMap');
+  var ctaEl = document.getElementById('cta');
+  heroSvg.addEventListener('pointermove', function (e) { var q = toBox(e, heroSvg, 520, 480, false); hero.tx = q.x; hero.ty = q.y; hero.ts = 1; });
+  heroSvg.addEventListener('pointerleave', function () { hero.ts = 0; });
+  ctaEl.addEventListener('pointermove', function (e) { var q = toBox(e, ctaEl, 1200, 320, true); cta.tx = q.x; cta.ty = q.y; cta.ts = 1; });
+  ctaEl.addEventListener('pointerleave', function () { cta.ts = 0; });
+  function ease(p) {
+    if (p.s < 0.02 && p.ts > 0) { p.x = p.tx; p.y = p.ty; }
+    p.x += (p.tx - p.x) * 0.14; p.y += (p.ty - p.y) * 0.14; p.s += (p.ts - p.s) * 0.07;
+  }
+
+  // Only animate what is on screen.
+  if ('IntersectionObserver' in window) {
+    var watch = [['hero', heroSvg], ['why', document.querySelector('.why')], ['cards', document.querySelector('.pillars')], ['cta', ctaEl]];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.getAttribute('data-watch')] = en.isIntersecting; });
+    });
+    watch.forEach(function (w) { w[1].setAttribute('data-watch', w[0]); io.observe(w[1]); });
+  }
+
+  // One loop for everything, about 30 frames a second, paused when the tab is hidden.
+  var t0 = performance.now(), last = 0, raf = 0;
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (now - last < 33) return;
+    last = now;
+    ease(hero); ease(cta);
+    draw((now - t0) / 1000);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) { raf = requestAnimationFrame(tick); }
+  });
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "src\\lib\\data.ts": true,
+  "supabase\\migrations\\20261201071715_create_leads_table.sql": true,
+  "supabase\\migrations\\20261201071730_harden_leads_select.sql": true,
+  "supabase\\migrations\\20261201073333_contact_form_columns_and_subscribers.sql": true,
+  "supabase\\migrations\\20261201090000_harden_form_inputs.sql": true
+}
