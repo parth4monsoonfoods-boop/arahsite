@@ -1,0 +1,19 @@
+{
+  "testEmail": "arah-site-qa-1796282052047@example.invalid",
+  "results": [
+    {
+      "table": "leads",
+      "passed": true,
+      "status": 201,
+      "errorCode": null,
+      "error": null
+    },
+    {
+      "table": "subscribers",
+      "passed": true,
+      "status": 201,
+      "errorCode": null,
+      "error": null
+    }
+  ]
+}
