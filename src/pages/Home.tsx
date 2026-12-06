@@ -2,6 +2,7 @@ import { Needle } from '@/components/Wordmark';
 import { CompassMap } from '@/components/CompassMap';
 import { PillarCards, Trail, CallToAction } from '@/components/brand';
 import { PromisesRow } from '@/components/sections';
+import { StatsBand, ClientRow, Testimonials } from '@/components/proof';
 import { Link } from '@/lib/router';
 import { HOME, UI, PROCESS, WORK_PROJECTS, SHOW_WORK } from '@/lib/content';
 
@@ -14,6 +15,7 @@ export function HomePage() {
       </div><div className="hero-map"><CompassMap /></div>
     </section>
     <section className="band" aria-label={UI.promises}><div className="wrap"><PromisesRow /></div></section>
+    <StatsBand />
     {SHOW_WORK && <section className="wrap section">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="section-head"><h2>{HOME.workTitle}</h2><p className="lead">{HOME.workIntro}</p></div>
@@ -30,6 +32,8 @@ export function HomePage() {
         </Link>
       ))}</div>
     </section>}
+    <Testimonials />
+    <ClientRow />
     <section className="wrap section"><div className="section-head"><h2>{HOME.servicesTitle}</h2></div><PillarCards /></section>
     <section className="wrap section"><div className="section-head"><h2>{HOME.processTitle}</h2></div><Trail steps={PROCESS} /></section>
     <CallToAction title={HOME.ctaTitle} hideEyebrow />

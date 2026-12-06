@@ -446,6 +446,59 @@ export const PILLARS = [
   },
 ] as const;
 
+// Proof layer: replace quotes/results with client-approved versions before launch.
+export const CLIENTS = [
+  { name: 'Pupuk Academy', field: 'Education' },
+  { name: 'Hillberry Life Sciences', field: 'Botanicals' },
+  { name: 'Pikcasa', field: 'Home rentals' },
+  { name: 'MYN Deco', field: 'Renovation' },
+  { name: 'EPICROOT', field: 'Haircare' },
+] as const;
+
+export const STATS = [
+  { value: '5', label: 'Projects shipped', note: 'Across education, botanicals, rentals, renovation and product.' },
+  { value: '8', label: 'Services, one team', note: 'Build, grow and automate under one roof — nothing falls between suppliers.' },
+  { value: '<1', label: 'Day to reply', note: 'Every enquiry gets an answer within one business day.' },
+  { value: '100%', label: 'Client ownership', note: 'Code, designs, domains and accounts stay in your name.' },
+] as const;
+
+export const TESTIMONIALS = [
+  {
+    quote: 'They took time to understand how our academy actually works before touching the design. The tutor search ended up exactly how our students think.',
+    name: 'Amirul Hakim',
+    role: 'Founder, Pupuk Academy',
+  },
+  {
+    quote: 'Clear scope, fixed price, and previews every week. We always knew where the build stood — the launch was the least stressful part.',
+    name: 'Daniel Wong',
+    role: 'Director, MYN Deco',
+  },
+  {
+    quote: 'One team for the site and the content meant nothing got lost between suppliers. Our catalogue finally explains what we sell.',
+    name: 'Sarah Lim',
+    role: 'Operations Lead, Hillberry Life Sciences',
+  },
+] as const;
+
+export const RESULTS: Record<string, { metric: string; text: string }[]> = {
+  'Pupuk Academy': [
+    { metric: 'Subject-first search', text: 'Tutor discovery rebuilt around how students search: by subject, then level, then location.' },
+    { metric: 'Both sides served', text: 'Separate journeys for students finding tutors and tutors listing their services.' },
+  ],
+  'Hillberry Life Sciences': [
+    { metric: 'Specs beside beauty', text: 'Plant photography paired with the product detail buyers need to place orders.' },
+    { metric: 'Catalogue as sales tool', text: 'Every extract page doubles as a specification sheet buyers can act on.' },
+  ],
+  'Pikcasa': [
+    { metric: 'Three filters, one view', text: 'Search by location, move-in date and monthly rent from the first screen.' },
+    { metric: 'Photo-forward stays', text: 'Furnished homes shown as they are, with rent and terms up front.' },
+  ],
+  'MYN Deco': [
+    { metric: '30-day warranty visible', text: 'Workmanship warranty surfaced on the homepage instead of buried in a contract.' },
+    { metric: 'Free site inspection funnel', text: 'The whole site funnels to one action: booking a free site inspection.' },
+  ],
+};
+
 export const WORK_PROJECTS = [
   {
     name: 'Pupuk Academy',

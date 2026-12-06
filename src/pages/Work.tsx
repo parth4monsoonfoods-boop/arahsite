@@ -1,6 +1,7 @@
 import { Link } from '@/lib/router';
 import { CallToAction } from '@/components/brand';
-import { COMPANY, HOME, UI, WORK_PROJECTS } from '@/lib/content';
+import { ClientRow, Testimonials } from '@/components/proof';
+import { COMPANY, HOME, UI, WORK_PROJECTS, RESULTS } from '@/lib/content';
 
 // Frame the original header logo in each supplied desktop screenshot.
 const logoFrames = {
@@ -44,10 +45,18 @@ export function WorkPage() {
             <p className="font-mono text-sm text-accent-text">{project.category}</p>
             <h2 className="mt-2 text-3xl">{project.name}</h2>
             <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
+            {RESULTS[project.name] && <div className="result-row">
+              {RESULTS[project.name].map(r => <div className="result" key={r.metric}>
+                <span className="result-metric font-mono">{r.metric}</span>
+                <p className="result-text">{r.text}</p>
+              </div>)}
+            </div>}
           </div>
         </article>
       ))}
     </div>
+    <Testimonials />
+    <ClientRow />
     <CallToAction title={HOME.ctaTitle} hideEyebrow />
   </>;
 }
