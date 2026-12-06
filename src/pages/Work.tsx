@@ -1,6 +1,5 @@
 import { Link } from '@/lib/router';
 import { CallToAction } from '@/components/brand';
-import { ClientRow, Testimonials } from '@/components/proof';
 import { COMPANY, HOME, UI, WORK_PROJECTS, RESULTS } from '@/lib/content';
 
 // Frame the original header logo in each supplied desktop screenshot.
@@ -55,8 +54,6 @@ export function WorkPage() {
         </article>
       ))}
     </div>
-    <Testimonials />
-    <ClientRow />
     <CallToAction title={HOME.ctaTitle} hideEyebrow />
   </>;
 }

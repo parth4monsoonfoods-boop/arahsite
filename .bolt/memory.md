@@ -2,29 +2,31 @@
 
 ## Product intent & audience
 
-- Portfolio/agency site showcasing five real projects: Pupuk Academy, Hillberry Life Sciences, Pikcasa, MYN Deco, EPICROOT.
-- Site pages: Home, Work, About (shared project data lives in a content file).
-- User's goal this turn: the site "lacks proof so feels not so real" — wants it to look more professional/credible.
+- Agency/portfolio site for a web/app studio with five real projects: Pupuk Academy, Hillberry Life Sciences, Pikcasa, MYN Deco, EPICROOT.
+- Pages: Home, Work, Services (with many per-service sub-guide pages), About, plus new **Guides/Learn** hub.
+- User's evolving goal: site should feel "real" via **content and value**, not just proof decorations — it should be learning-oriented and surface its hidden depth (40+ detailed guide pages under Services were undiscoverable).
+- 61 pre-rendered pages after adding Guides.
 
 ## Brand personality & voice
 
-- Trust and professionalism matter to the user; credibility must be visible, not just implied.
-- Client-facing copy should sound grounded and results-oriented.
+- Grounded, educational, results-oriented; trust through teaching ("Learn before you buy") rather than sales-only copy.
 
 ## Visual design & UX direction
 
-- "Compass" theme with "leaf-corner cards" styling; proof layer (stats band, client roll call, testimonials) styled to match this existing visual language.
-- Proof layer structure added: stats band on Home/About ("Results at glance": projects shipped, services, reply time, ownership), client names band on Home/Work/About, three testimonial cards, and per-project outcome notes (two concrete results per project on Work).
-- Centralized content file keeps proof data (stats, quotes) in one editable place.
+- "Compass" theme with leaf-corner cards; new learning layer styled to match.
+- Proof elements (stats band, client roll call, testimonials) appear **once per site**, not duplicated across pages — removed from Work after user flagged duplication.
+- Guides hub groups guides by service category (Websites & Online Stores, Mobile Apps, Get Found on Google, etc.); homepage has a "Learn before you buy" section between process and CTA featuring four starter guides; guide pages end with related-guide links for continued reading.
+- "Learn" linked in header, mobile menu, and footer.
 
 ## Decisions, constraints & rationale
 
-- Proof anchored to existing real project names rather than inventing unrelated fake companies — keeps everything internally consistent.
-- Theme rules prohibit stock photos, fake logos, invented numbers; testimonials/metrics added as user-requested realistic placeholders, flagged clearly for replacement with real client quotes and approved numbers before launch.
-- Outcome metrics chosen to be concrete and plausible per project (e.g., MYN Deco "30-day warranty visible", Pikcasa "three filters, one view").
+- Real credibility = surfacing existing content depth (guides with deliverables, fit, process, FAQs), not adding more placeholder proof.
+- Duplicated testimonials/client band removed from Work since Home already shows them.
+- Guides page added to `page-meta` so the prerender script (iterates PAGES) pre-renders it automatically.
+- Centralized content file holds proof data; guides use existing service-page content.
 
 ## Open questions & assumptions
 
-- Placeholder testimonial names, quotes, and star ratings are not from real people — must be replaced with approved quotes before launch, or hidden until real ones exist.
-- Stats-band numbers (projects shipped, reply time) are assumptions pending user confirmation.
-- Assumption: user will provide real client proof later; all proof data lives in the content file for easy swapping.
+- Insights/blog section exists as three article placeholders, currently switched off — user may want it enabled for original content beyond service pages.
+- Testimonial names/quotes/stats remain flagged placeholders pending real client approval (per earlier turns).
+- Watch: a Services.tsx Guides-page draft once caused a build conflict with the new LEARN route.

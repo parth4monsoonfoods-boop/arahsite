@@ -6,6 +6,12 @@
     "noindex": false
   },
   {
+    "path": "/guides",
+    "title": "Learn | arah.one",
+    "description": "Every guide explains how the work is actually done: what is involved, who it suits, how it runs and what it should produce. Read first, decide later.",
+    "noindex": false
+  },
+  {
     "path": "/services",
     "title": "Services | arah.one",
     "description": "Explore eight services across Build, Grow and Automate, all aimed at your business targets.",

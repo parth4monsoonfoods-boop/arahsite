@@ -10,6 +10,7 @@ import { ServicesOverview, ServicePage, SubServicePage } from '@/pages/Services'
 import { ProcessPage, AboutPage } from '@/pages/Company';
 import { LegalPage } from '@/pages/Legal';
 import { WorkPage } from '@/pages/Work';
+import { GuidesPage } from '@/pages/Guides';
 import { SERVICES, SUB_PAGES, SUB_ALIASES, SHOW_WORK, COMPANY, UI } from '@/lib/content';
 import { getPageMeta } from '@/lib/page-meta';
 
@@ -21,7 +22,7 @@ export default function App({path: serverPath}: {path?:string}) {
  const previousPath = useRef(path);
  const service=SERVICES.find(s=>`/services/${s.slug}`===path);
  const sub=SUB_PAGES.find(s=>s.path===path);
- const pages: Record<string,React.ReactNode>={'/':<HomePage/>,'/services':<ServicesOverview/>,'/process':<ProcessPage/>,'/about':<AboutPage/>,'/contact':<ContactPage/>,'/privacy':<LegalPage kind="privacy"/>,'/terms':<LegalPage kind="terms"/>};
+ const pages: Record<string,React.ReactNode>={'/':<HomePage/>,'/services':<ServicesOverview/>,'/process':<ProcessPage/>,'/about':<AboutPage/>,'/contact':<ContactPage/>,'/guides':<GuidesPage/>,'/privacy':<LegalPage kind="privacy"/>,'/terms':<LegalPage kind="terms"/>};
  if (SHOW_WORK) pages['/work'] = <WorkPage/>;
  const page=sub ? <SubServicePage path={path}/> : service ? <ServicePage slug={service.slug}/> : pages[path] || <NotFound/>;
  useSeo(getPageMeta(path));

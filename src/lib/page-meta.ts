@@ -1,4 +1,4 @@
-import { BRAND, SITE_META, UI, COMPANY, SERVICES, SUB_PAGES, FAQ_HOME, FAQ_SERVICE, SHOW_WORK } from './content';
+import { BRAND, SITE_META, UI, COMPANY, SERVICES, SUB_PAGES, FAQ_HOME, FAQ_SERVICE, SHOW_WORK, LEARN } from './content';
 export const SITE = 'https://arah.one';
 export const ORGANIZATION = {
   '@type': 'Organization', '@id': `${SITE}/#organization`, name: BRAND.name,
@@ -15,6 +15,7 @@ function page(path:string,title:string,description:string,nodes:object[]=[],noin
 }
 export const PAGES: PageMeta[] = [
   page('/',SITE_META.title,SITE_META.description),
+  page('/guides',`${UI.learn} | ${BRAND.name}`,LEARN.intro),
   page('/services',`${UI.services} | ${BRAND.name}`,SITE_META.services),
   ...(SHOW_WORK ? [page('/work',`${UI.work} | ${BRAND.name}`,SITE_META.work,[],true)] : []),
   page('/process',`${UI.process} | ${BRAND.name}`,SITE_META.process),

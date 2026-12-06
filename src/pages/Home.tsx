@@ -4,7 +4,7 @@ import { PillarCards, Trail, CallToAction } from '@/components/brand';
 import { PromisesRow } from '@/components/sections';
 import { StatsBand, ClientRow, Testimonials } from '@/components/proof';
 import { Link } from '@/lib/router';
-import { HOME, UI, PROCESS, WORK_PROJECTS, SHOW_WORK } from '@/lib/content';
+import { HOME, UI, PROCESS, WORK_PROJECTS, SHOW_WORK, LEARN, SUB_PAGES } from '@/lib/content';
 
 export function HomePage() {
   return <>
@@ -36,6 +36,23 @@ export function HomePage() {
     <ClientRow />
     <section className="wrap section"><div className="section-head"><h2>{HOME.servicesTitle}</h2></div><PillarCards /></section>
     <section className="wrap section"><div className="section-head"><h2>{HOME.processTitle}</h2></div><Trail steps={PROCESS} /></section>
+    <section className="wrap section">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="section-head"><h2>{LEARN.title}</h2><p className="lead">{LEARN.intro}</p></div>
+        <Link to="/guides" className="text-sm font-semibold text-accent-text hover:underline">{UI.browseGuides} <span aria-hidden="true">→</span></Link>
+      </div>
+      <div className="home-work-grid">
+        {LEARN.featured.map(key => { const page = SUB_PAGES.find(p => p.path === `/services/${key}`); if (!page) return null;
+          return <Link key={key} to={page.path} className="home-work-card">
+            <div className="home-work-meta">
+              <span className="font-mono text-xs text-accent-text">{page.service.pillar} · {page.service.title}</span>
+              <h3>{page.sub.title}</h3>
+              <p className="text-sm text-muted">{page.sub.blurb}</p>
+              <span className="mt-2 text-sm font-semibold text-accent-text">{UI.explore} <span aria-hidden="true">→</span></span>
+            </div>
+          </Link>; })}
+      </div>
+    </section>
     <CallToAction title={HOME.ctaTitle} hideEyebrow />
   </>;
 }

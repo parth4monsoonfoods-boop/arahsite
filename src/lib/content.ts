@@ -17,6 +17,7 @@ export const UI = {
   light: 'Switch to light theme', dark: 'Switch to dark theme', openMenu: 'Open menu', closeMenu: 'Close menu',
   promises: 'How we work', next: 'Get in touch', cta: 'Tell us what you are building next.',
   focus: 'Focus areas', deliverables: 'What you get', why: 'Why arah.one', engagement: 'Ways to work together',
+  guides: 'Guides', learn: 'Learn', browseGuides: 'Browse all guides',
   price: 'Price: on request', steps: 'How it runs', faq: 'Common questions', related: 'Related services',
   relatedSub: 'Explore your next step', explore: 'Explore', forWho: 'Who it suits', allServices: 'All services',
   skip: 'Skip to content', whatsapp: 'Chat on WhatsApp', whatsappMessage: 'Hi arah.one, I’d like to talk about my business.',
@@ -567,6 +568,18 @@ export const INSIGHTS = [
     tag: 'Automate',
   },
 ] as const;
+
+// Learning layer: surface the in-depth guides already written for every service sub-page.
+export const LEARN = {
+  title: 'Learn before you buy',
+  intro: 'Every guide explains how the work is actually done: what is involved, who it suits, how it runs and what it should produce. Read first, decide later.',
+  featured: [
+    'website-development/design',
+    'seo/technical-seo',
+    'ai-lead-generation/outbound',
+    'ai-business-automation/workflow-automation',
+  ] as const,
+} as const;
 
 export const PROCESS = [
   { name: 'Plan', description: 'We learn your business, define targets and agree what success looks like.' },
