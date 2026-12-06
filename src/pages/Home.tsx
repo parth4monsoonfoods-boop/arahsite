@@ -4,7 +4,7 @@ import { PillarCards, Trail, CallToAction } from '@/components/brand';
 import { PromisesRow } from '@/components/sections';
 import { StatsBand, ClientRow, Testimonials } from '@/components/proof';
 import { Link } from '@/lib/router';
-import { HOME, UI, PROCESS, WORK_PROJECTS, SHOW_WORK, LEARN, SUB_PAGES } from '@/lib/content';
+import { HOME, UI, PROCESS, SHOW_WORK, LEARN, SUB_PAGES } from '@/lib/content';
 
 export function HomePage() {
   return <>
@@ -16,23 +16,6 @@ export function HomePage() {
     </section>
     <section className="band" aria-label={UI.promises}><div className="wrap"><PromisesRow /></div></section>
     <StatsBand />
-    {SHOW_WORK && <section className="wrap section">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="section-head"><h2>{HOME.workTitle}</h2><p className="lead">{HOME.workIntro}</p></div>
-        <Link to="/work" className="text-sm font-semibold text-accent-text hover:underline">{UI.work} <span aria-hidden="true">→</span></Link>
-      </div>
-      <div className="home-work-grid">{WORK_PROJECTS.slice(0, 4).map(project => (
-        <Link key={project.name} to="/work" className="home-work-card">
-          <div className="home-work-thumb"><img src={project.image} alt={project.alt} loading="lazy" /></div>
-          <div className="home-work-meta">
-            <span className="font-mono text-xs text-accent-text">{project.category}</span>
-            <h3>{project.name}</h3>
-            <p className="text-sm text-muted">{project.description}</p>
-          </div>
-        </Link>
-      ))}</div>
-    </section>}
-    <Testimonials />
     <ClientRow />
     <section className="wrap section"><div className="section-head"><h2>{HOME.servicesTitle}</h2></div><PillarCards /></section>
     <section className="wrap section"><div className="section-head"><h2>{HOME.processTitle}</h2></div><Trail steps={PROCESS} /></section>
@@ -53,6 +36,7 @@ export function HomePage() {
           </Link>; })}
       </div>
     </section>
+    <Testimonials />
     <CallToAction title={HOME.ctaTitle} hideEyebrow />
   </>;
 }

@@ -2,31 +2,32 @@
 
 ## Product intent & audience
 
-- Agency/portfolio site for a web/app studio with five real projects: Pupuk Academy, Hillberry Life Sciences, Pikcasa, MYN Deco, EPICROOT.
-- Pages: Home, Work, Services (with many per-service sub-guide pages), About, plus new **Guides/Learn** hub.
-- User's evolving goal: site should feel "real" via **content and value**, not just proof decorations — it should be learning-oriented and surface its hidden depth (40+ detailed guide pages under Services were undiscoverable).
-- 61 pre-rendered pages after adding Guides.
+- Agency/portfolio site for a web/app studio with five real projects: Pupuk Academy (Education), Hillberry Life Sciences (Botanicals), Pikcasa (Home rentals), MYN Deco (Renovation), EPICROOT (Haircare).
+- Pages: Home, Work, Services (with 40+ per-service sub-guide pages), About, plus a **Guides/Learn** hub.
+- Site aims to feel "real" through content and value, not decorative proof — learning-oriented ("Learn before you buy").
+- 61 pre-rendered pages.
 
 ## Brand personality & voice
 
-- Grounded, educational, results-oriented; trust through teaching ("Learn before you buy") rather than sales-only copy.
+- Grounded, educational, results-oriented; trust through teaching rather than sales-only copy.
 
 ## Visual design & UX direction
 
-- "Compass" theme with leaf-corner cards; new learning layer styled to match.
-- Proof elements (stats band, client roll call, testimonials) appear **once per site**, not duplicated across pages — removed from Work after user flagged duplication.
-- Guides hub groups guides by service category (Websites & Online Stores, Mobile Apps, Get Found on Google, etc.); homepage has a "Learn before you buy" section between process and CTA featuring four starter guides; guide pages end with related-guide links for continued reading.
-- "Learn" linked in header, mobile menu, and footer.
+- "Compass" theme with leaf-corner cards; guides styled to match.
+- Clients section is now an **auto-scrolling logo marquee** (wordmark-style logos only, no project cards): continuous glide, pauses on hover, respects reduced-motion.
+- Homepage order fixed as: hero → promises → stats → client marquee → services → process → learn → **testimonials (near end)** → CTA.
+- Project showcases live only on the Work page, not the homepage; "Learn" linked in header, mobile menu, footer.
+- Proof elements (stats band, testimonials) appear **once per site**; testimonials sit just before the CTA.
 
 ## Decisions, constraints & rationale
 
-- Real credibility = surfacing existing content depth (guides with deliverables, fit, process, FAQs), not adding more placeholder proof.
-- Duplicated testimonials/client band removed from Work since Home already shows them.
-- Guides page added to `page-meta` so the prerender script (iterates PAGES) pre-renders it automatically.
-- Centralized content file holds proof data; guides use existing service-page content.
+- Real credibility = surfacing existing content depth (guides with deliverables, fit, process, FAQs), not adding placeholder proof.
+- Client band switched from static grid/cards to marquee per user request; Selected Work removed from homepage in favor of dedicated Work page.
+- Guides page registered in `page-meta` so the prerender script (iterates PAGES) handles it automatically.
+- Centralized content file holds proof data; guides reuse existing service-page content.
 
 ## Open questions & assumptions
 
-- Insights/blog section exists as three article placeholders, currently switched off — user may want it enabled for original content beyond service pages.
-- Testimonial names/quotes/stats remain flagged placeholders pending real client approval (per earlier turns).
-- Watch: a Services.tsx Guides-page draft once caused a build conflict with the new LEARN route.
+- Insights/blog section exists as three article placeholders, currently off — may be enabled for original content later.
+- Testimonial names/quotes/stats remain flagged placeholders pending real client approval.
+- Watch: a Services.tsx Guides draft once caused a build conflict with the LEARN route; a later dev-server error about Guides was transient and resolved (build passes).
