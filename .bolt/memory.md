@@ -14,6 +14,7 @@
 
 ## Visual design & UX direction
 
+- Typography: body/UI/headings now use **Inter** (self-hosted); previous main font retained only for the italic "arah.one" wordmark (Inter has no true italic, and the climbing-letters logo depends on it). Mono labels (section markers, step numbers) unchanged.
 - "Compass" theme with leaf-corner cards; guides styled to match.
 - Calm, low-chrome aesthetic; avoid heavy eyebrow+headline+CTA stacking outside the hero; prefer light single-line layouts and typographic lists with dividers over boxed cards for secondary sections.
 - Current homepage composition (new): hero (label, headline, two CTAs + credibility line naming clients) → client logo row → services as an open three-column directory (Build / Grow / Automate, each service a plain link, no pop-up cards) → "One team from launch to growth" split section with "Half solved" vs "Target" status pills → interactive Plan → Optimise process panel → Learn guide list → testimonials → CTA panel.
@@ -31,14 +32,16 @@
 - Static client row over marquee: with only five clients, static reads as more credible (marquee viable at ~8–10+).
 - Centralized content file holds proof data; guides reuse existing service-page content.
 - Guides page registered in `page-meta` so the prerender script handles it automatically.
+- Fonts are self-hosted; no external font services.
 - `.bolt/prompt` governs stack conventions (JSX, Tailwind, lucide-react, `@/` alias) — not restated here.
 - User may report visual issues without specifics; assistant can't see pixels — inspect rendered structure, fix concrete problems found, then ask the user to pinpoint anything still off.
 - Redesign workflow: propose structure in chat, get approval per section, then apply theme-wide changes on top.
 
 ## Open questions & assumptions
 
+- Font swap to Inter pending user verdict; alternatives offered if not the right feel: geometric "Satoshi-style" sans or a warmer serif mix for headings.
 - Awaiting user verdict on new homepage: which sections to keep vs change; may want different hero, work showcase on homepage, or reordered sections.
-- Site-wide theme redesign (colors, fonts, spacing) is next step, contingent on homepage approval.
+- Site-wide theme redesign (colors, spacing) is next step, contingent on homepage approval.
 - Insights/blog section exists as three article placeholders, currently off — may be enabled later.
 - Testimonial names/quotes remain flagged placeholders pending real client approval.
 - Watch: a Services.tsx Guides draft once caused a build conflict with the LEARN route; error was transient (build passes).

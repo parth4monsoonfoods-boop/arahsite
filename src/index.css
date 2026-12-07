@@ -72,7 +72,7 @@ html.light[data-palette="red"] { --c-accent: 200 16 46; --c-accent-text: 200 16 
   html, body { margin: 0; }
   body {
     background: rgb(var(--c-bg)); color: rgb(var(--c-fg));
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     transition: background 0.3s ease, color 0.3s ease;
   }
