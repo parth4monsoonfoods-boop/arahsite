@@ -1,6 +1,6 @@
 import { Quote, Star } from 'lucide-react';
-import { CLIENTS, STATS, TESTIMONIALS } from '@/lib/content';
-import { Eyebrow } from '@/components/ui';
+import { CLIENTS, TESTIMONIALS } from '@/lib/content';
+import { Eyebrow, Icon } from '@/components/ui';
 export function StatsBand() {
   return <section className="wrap section">
     <div className="stats-grid">
@@ -13,17 +13,13 @@ export function StatsBand() {
   </section>;
 }
 
-// Wordmark-style client strip, duplicated once for a seamless loop.
+// Wordmark-style client strip; static while the client list is short.
 export function ClientRow() {
-  const roll = CLIENTS.map(c => <span className="client-logo" key={c.name}>{c.name}</span>);
   return <section className="band" aria-label="Clients we have worked with">
     <div className="wrap">
       <Eyebrow>Clients we have worked with</Eyebrow>
-    </div>
-    <div className="client-marquee">
-      <div className="client-track">
-        <div className="client-set" aria-hidden="false">{roll}</div>
-        <div className="client-set" aria-hidden="true">{roll}</div>
+      <div className="client-row">
+        {CLIENTS.map(c => <span className="client-logo" key={c.name}>{c.name}</span>)}
       </div>
     </div>
   </section>;

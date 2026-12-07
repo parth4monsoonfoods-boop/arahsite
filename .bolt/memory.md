@@ -3,31 +3,36 @@
 ## Product intent & audience
 
 - Agency/portfolio site for a web/app studio with five real projects: Pupuk Academy (Education), Hillberry Life Sciences (Botanicals), Pikcasa (Home rentals), MYN Deco (Renovation), EPICROOT (Haircare).
-- Pages: Home, Work, Services (with 40+ per-service sub-guide pages), About, plus a **Guides/Learn** hub.
-- Site aims to feel "real" through content and value, not decorative proof — learning-oriented ("Learn before you buy").
-- 61 pre-rendered pages.
+- Pages: Home, Work, Services (40+ per-service sub-guide pages), About, plus a Guides/Learn hub; 61 pre-rendered pages.
+- Trust through teaching and content depth, not decorative proof.
 
 ## Brand personality & voice
 
-- Grounded, educational, results-oriented; trust through teaching rather than sales-only copy.
+- Grounded, educational, results-oriented; learning orientation ("learn" framed as informational, not buy-flavored).
 
 ## Visual design & UX direction
 
 - "Compass" theme with leaf-corner cards; guides styled to match.
-- Clients section is now an **auto-scrolling logo marquee** (wordmark-style logos only, no project cards): continuous glide, pauses on hover, respects reduced-motion.
-- Homepage order fixed as: hero → promises → stats → client marquee → services → process → learn → **testimonials (near end)** → CTA.
-- Project showcases live only on the Work page, not the homepage; "Learn" linked in header, mobile menu, footer.
-- Proof elements (stats band, testimonials) appear **once per site**; testimonials sit just before the CTA.
+- Overall aesthetic direction: calm, low-chrome; avoid heavy eyebrow+headline+CTA stacking outside the hero; lighter single-line layouts over boxed cards for secondary sections.
+- Hero: headline + CTAs retained; removed the "Built in Malaysia…" intro sentence.
+- Promises (01/02/03 Direct team / Full ownership / Weekly previews) rendered as a light single-line strip — number, bold title, explanation inline — not card boxes.
+- Learn section restyled as informational: small "LEARN" label, clean bullet link list of guides, single "Browse all guides" link; no card boxes or sales copy.
+- Homepage order now: hero → promises → clients → services → process → learn → testimonials → CTA.
+- Clients: static logo row (five wordmark-style logos) with a "Clients we have worked with" label; no marquee. If client count grows to ~8–10+, marquee can be restored.
+- Project showcases live only on the Work page; "Learn" linked in header, mobile menu, footer.
+- Proof elements (testimonials) appear once per site, just before the CTA.
 
 ## Decisions, constraints & rationale
 
-- Real credibility = surfacing existing content depth (guides with deliverables, fit, process, FAQs), not adding placeholder proof.
-- Client band switched from static grid/cards to marquee per user request; Selected Work removed from homepage in favor of dedicated Work page.
-- Guides page registered in `page-meta` so the prerender script (iterates PAGES) handles it automatically.
+- Real credibility = surfacing existing content depth (guides, process, FAQs), not placeholder proof.
+- Stats band (5 projects, 8 services, <1 day, 100% ownership) removed everywhere including About — user found it removable filler; ownership message lives in promises.
+- Marquee replaced with static row: with only five clients, static reads as more credible.
 - Centralized content file holds proof data; guides reuse existing service-page content.
+- Guides page registered in `page-meta` so the prerender script handles it automatically.
+- `.bolt/prompt` governs stack conventions (JSX, Tailwind, lucide-react, `@/` alias) — not restated here.
 
 ## Open questions & assumptions
 
-- Insights/blog section exists as three article placeholders, currently off — may be enabled for original content later.
-- Testimonial names/quotes/stats remain flagged placeholders pending real client approval.
-- Watch: a Services.tsx Guides draft once caused a build conflict with the LEARN route; a later dev-server error about Guides was transient and resolved (build passes).
+- Insights/blog section exists as three article placeholders, currently off — may be enabled later.
+- Testimonial names/quotes remain flagged placeholders pending real client approval.
+- Watch: a Services.tsx Guides draft once caused a build conflict with the LEARN route; error was transient (build passes).
