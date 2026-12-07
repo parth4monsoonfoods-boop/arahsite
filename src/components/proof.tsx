@@ -1,6 +1,6 @@
 import { Quote, Star } from 'lucide-react';
-import { CLIENTS, TESTIMONIALS } from '@/lib/content';
-import { Eyebrow, Icon } from '@/components/ui';
+import { CLIENTS, STATS, TESTIMONIALS } from '@/lib/content';
+
 export function StatsBand() {
   return <section className="wrap section">
     <div className="stats-grid">
@@ -15,19 +15,16 @@ export function StatsBand() {
 
 // Wordmark-style client strip; static while the client list is short.
 export function ClientRow() {
-  return <section className="band" aria-label="Clients we have worked with">
-    <div className="wrap">
-      <Eyebrow>Clients we have worked with</Eyebrow>
-      <div className="client-row">
-        {CLIENTS.map(c => <span className="client-logo" key={c.name}>{c.name}</span>)}
-      </div>
+  return <section className="wrap client-section" aria-label="Clients we have worked with">
+    <div className="client-row">
+      {CLIENTS.map(c => <span className="client-logo" key={c.name}>{c.name}</span>)}
     </div>
   </section>;
 }
 
 export function Testimonials({ title = 'What clients say' }: { title?: string }) {
   return <section className="wrap section">
-    <div className="section-head"><Eyebrow heading>{title}</Eyebrow></div>
+    <div className="section-head"><h2>{title}</h2></div>
     <div className="testimonials">
       {TESTIMONIALS.map(t => <figure className="testimonial" key={t.name}>
         <Quote className="testimonial-quote" aria-hidden="true" />

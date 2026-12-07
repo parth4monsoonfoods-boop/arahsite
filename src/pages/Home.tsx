@@ -20,7 +20,6 @@ export function HomePage() {
     <section className="wrap section"><div className="section-head"><h2>{HOME.processTitle}</h2></div><Trail steps={PROCESS} /></section>
     <section className="wrap section learn-home">
       <div className="section-head">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent-text">{UI.learn}</p>
         <h2>{LEARN.title}</h2>
       </div>
       <div className="learn-list">

@@ -320,7 +320,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .stat-label { font-size: 16px; font-weight: 700; }
 .stat-note { font-size: 14px; line-height: 1.5; color: rgb(var(--c-muted)); }
 
-.client-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 44px; padding: 24px 0 12px; }
+.client-section { padding-top: 28px; padding-bottom: 36px; border-bottom: 1px solid rgb(var(--c-line) / .1); }
+.client-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .client-logo { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: rgb(var(--c-fg)); opacity: .72; white-space: nowrap; transition: opacity .2s ease, color .2s ease; }
 .client-logo:hover { opacity: 1; color: rgb(var(--c-accent-text)); }
 
